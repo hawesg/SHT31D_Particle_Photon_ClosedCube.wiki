@@ -37,7 +37,16 @@ Container to hold sensor results with data members:
 Container to hold SHT register status
 
 * WriteDataChecksumStatus - (uint8_t)
-* 
+* CommandStatus - (uint8_t)
+* Reserved0 - (uint8_t)
+* SystemResetDetected - (uint8_t)
+* Reserved1 - (uint8_t)
+* T_TrackingAlert - (uint8_t)
+* RH_TrackingAlert - (uint8_t)
+* Reserved2 - (uint8_t)
+* HeaterStatus - (uint8_t)
+* Reserved3 - (uint8_t)
+* AlertPending - (uint8_t)
 
 # Functions
 ## begin(uint8_t address)
@@ -46,6 +55,10 @@ Container to hold SHT register status
 ### Return
 * SHT31D_ErrorCode - See above
 ## clearAll()
+
+Clear all the status register bits
+
 ### Return
 * SHT31D_ErrorCode - See above
-## 
+
+##
