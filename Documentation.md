@@ -1,3 +1,4 @@
+# Settings
 ## Repeatability
 * SHT31D_CC::REPEATABILITY_HIGH
 * SHT31D_CC::REPEATABILITY_MEDIUM
@@ -12,20 +13,39 @@
 * SHT31D_CC::FREQUENCY_4HZ
 * SHT31D_CC::FREQUENCY_10HZ
 ## Error Codes
-* 0 - NO ERROR (enum SHT31D_CC::SHT31D_ErrorCode)
+* &nbsp;000 - NO ERROR (enum SHT31D_CC::SHT31D_ErrorCode)
 * -101 - CRC ERROR
 * -102 - TIMEOUT ERROR
 * -501 - PARAM WRONG MODE
 * -502 - PARAM WRONG REPEATABILITY
 * -503 - PARAM WRONG FREQUENCY
 * -504 - PARAM WRONG ALERT
-* -10  - I2C DATA TOO LOG
-* -20  - I2C RECEIVED NACK ON ADDRESS
-* -30  - I2C RECEIVED NACK ON DATA
-* -40  - I2C UNKNOWN ERROR
+* -010  - I2C DATA TOO LOG
+* -020  - I2C RECEIVED NACK ON ADDRESS
+* -030  - I2C RECEIVED NACK ON DATA
+* -040  - I2C UNKNOWN ERROR
 ## Datatype
-### SHT31D_CC::SHT31D - Container to hold sensor results
-+ t - Temperature in ℃
-+ rh- Relative Humidity in %
-+ error - SHT31D_ErrorCode see above.
+### SHT31D_CC::SHT31D 
+
+Container to hold sensor results with data members:
+
+* t - Temperature in ℃ (float)
+* rh- Relative Humidity in % (float)
+* error - Error Code (SHT31D_ErrorCode)
+### SHT31_CC::SHT31D_RegisterStatus
+
+Container to hold SHT register status
+
+* WriteDataChecksumStatus - (uint8_t)
+* 
+
+# Functions
+## begin(uint8_t address)
+### Parameters
+* address - 0x44 (default) or 0x45 on most breakout boards this can be switched from 0x44 to 0x45 by jumping the ADR pin to VDD/VIN, on the ClosedCube board there is a jumper you can solder.
+### Return
+* SHT31D_ErrorCode - See above
+## clearAll()
+### Return
+* SHT31D_ErrorCode - See above
 ## 
