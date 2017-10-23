@@ -61,4 +61,34 @@ Clear all the status register bits
 ### Return
 * SHT31D_ErrorCode - See above
 
-##
+## readStatusRegister()
+
+## heaterEnable()
+
+## heaterDisable()
+
+## softReset
+
+## generalCallReset
+
+## artEnable();
+
+## readSerialNumber();
+
+## readTempAndHumidity(SHT31D_Repeatability repeatability, SHT31D_Mode mode, uint8_t timeout);
+
+## readTempAndHumidityClockStretch(SHT31D_Repeatability repeatability);
+## readTempAndHumidityPolling(SHT31D_Repeatability repeatability, uint8_t timeout);
+
+## periodicStart(SHT31D_Repeatability repeatability, SHT31D_Frequency frequency);
+## periodicFetchData();
+## periodicStop();
+
+## writeAlertHigh(float temperatureSet, float temperatureClear, float humiditySet, float humidityClear);
+## readAlertHighSet();
+## readAlertHighClear();
+
+## writeAlertLow(float temperatureClear, float temperatureSet, float humidityClear, float humiditySet);
+## readAlertLowSet();
+## readAlertLowClear();
+
