@@ -81,27 +81,65 @@ SHT31D_ErrorCode - See above
 
 ## softReset()
 
-This forces the system into a well-defined state without
-removing the power supply. When the system is in idle
-state the soft reset command can be sent to the SHT3xDIS.
-This triggers the sensor to reset its system
-controller and reloads calibration data from the memory. 
+This forces the system into a well-defined state without removing the power supply. When the system is in idle state, the soft reset command can be sent to the SHT3xDIS. This triggers the sensor to reset its system controller and reloads calibration data from the memory. 
 
 ### Return
 
 SHT31D_ErrorCode - See above
 
-## generalCallReset
+## generalCallReset()
+
+This will reset all of the devices on the I2C bus see softReset() for specifics relating to this sensor.
+
+### Return
+
+SHT31D_ErrorCode - See above
 
 ## artEnable()
 
+Activate accelerated response time protocol to improve response time of the humidity sensor from 8 to 4 seconds
 
+### Return
 
-## readSerialNumber();
+SHT31D_ErrorCode - See above
 
-## readTempAndHumidity(SHT31D_Repeatability repeatability, SHT31D_Mode mode, uint8_t timeout);
+## readSerialNumber()
 
-## readTempAndHumidityClockStretch(SHT31D_Repeatability repeatability);
+### Return
+
+uint32_t - Serial number for the sensor.
+
+## readTempAndHumidity(repeatability, mode, timeout)
+
+### Params
+
+* repeatability - SHT31D_Repeatability
+   * SHT31D_CC::REPEATABILITY_HIGH
+   * SHT31D_CC::REPEATABILITY_MEDIUM 
+   * SHT31D_CC::REPEATABILITY_LOW
+* mode - SHT31D_Mode
+   * SHT31D_CC::MODE_CLOCK_STRETCH
+   * SHT31D_CC::MODE_POLLING
+* timeout - uint8_t 
+   * Use 50
+### Return
+
+SHT31D_31::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
+
+## readTempAndHumidityClockStretch(repeatability)
+
+Called internally from readTempAndHumidity() but also can be called separately
+
+### Params
+* repeatability - SHT31D_Repeatability
+   * SHT31D_CC::REPEATABILITY_HIGH
+   * SHT31D_CC::REPEATABILITY_MEDIUM 
+   * SHT31D_CC::REPEATABILITY_LOW
+
+### Return
+
+SHT31D_31::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
+
 ## readTempAndHumidityPolling(SHT31D_Repeatability repeatability, uint8_t timeout);
 
 ## periodicStart(SHT31D_Repeatability repeatability, SHT31D_Frequency frequency);
