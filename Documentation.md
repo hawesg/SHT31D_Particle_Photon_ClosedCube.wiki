@@ -79,9 +79,13 @@ Disable the onboard heater.
 
 SHT31D_ErrorCode - See above
 
-## softReset
+## softReset()
 
-Send command to the sensor to reset and enter into a known good state.
+This forces the system into a well-defined state without
+removing the power supply. When the system is in idle
+state the soft reset command can be sent to the SHT3xDIS.
+This triggers the sensor to reset its system
+controller and reloads calibration data from the memory. 
 
 ### Return
 
@@ -89,7 +93,9 @@ SHT31D_ErrorCode - See above
 
 ## generalCallReset
 
-## artEnable();
+## artEnable()
+
+
 
 ## readSerialNumber();
 
