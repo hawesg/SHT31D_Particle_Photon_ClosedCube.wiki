@@ -65,9 +65,27 @@ Clear all the status register bits
 
 ## heaterEnable()
 
+Enable the onboard heater for plausibility checking.
+
+### Return
+
+SHT31D_ErrorCode - See above
+
 ## heaterDisable()
 
+Disable the onboard heater.
+
+### Return
+
+SHT31D_ErrorCode - See above
+
 ## softReset
+
+Send command to the sensor to reset and enter into a known good state.
+
+### Return
+
+SHT31D_ErrorCode - See above
 
 ## generalCallReset
 
