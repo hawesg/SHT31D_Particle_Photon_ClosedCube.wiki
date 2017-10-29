@@ -140,17 +140,125 @@ Called internally from readTempAndHumidity() but also can be called separately
 
 SHT31D_31::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
 
-## readTempAndHumidityPolling(SHT31D_Repeatability repeatability, uint8_t timeout);
+## readTempAndHumidityPolling(repeatability, timeout);
 
-## periodicStart(SHT31D_Repeatability repeatability, SHT31D_Frequency frequency);
+Called internally from readTempAndHumidity() but also can be called separately
+
+### Params
+* repeatability - SHT31D_Repeatability
+   * SHT31D_CC::REPEATABILITY_HIGH
+   * SHT31D_CC::REPEATABILITY_MEDIUM 
+   * SHT31D_CC::REPEATABILITY_LOW
+* timeout - uint8_t
+
+### Return
+
+SHT31D_31::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
+
+## periodicStart(repeatability, frequency);
+
+Start periodic data acquisition mode 
+
+### Params
+* repeatability - SHT31D_Repeatability
+   * SHT31D_CC::REPEATABILITY_HIGH
+   * SHT31D_CC::REPEATABILITY_MEDIUM 
+   * SHT31D_CC::REPEATABILITY_LOW
+* frequency - SHT31D_Frequency
+   * SHT31D_CC::FREQUENCY_HZ5
+   * SHT31D_CC::FREQUENCY_1HZ
+   * SHT31D_CC::FREQUENCY_2HZ
+   * SHT31D_CC::FREQUENCY_4HZ
+   * SHT31D_CC::FREQUENCY_10HZ
+
+### Return
+
+SHT31D_CC::SHT31D_ErrorCode - An error code, see above.
+
 ## periodicFetchData();
+
+Fetch peridic data aquisition mode results
+
+### Return
+
+SHT31D_CC::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
+
 ## periodicStop();
 
-## writeAlertHigh(float temperatureSet, float temperatureClear, float humiditySet, float humidityClear);
-## readAlertHighSet();
+Stop periodic data aquisition mode
+
+### Return 
+
+SHT31D_CC::SHT31D_ErrorCode - An error code, see above.
+
+## writeAlertHigh(temperatureSet, temperatureClear, humiditySet, humidityClear);
+
+Write the alert register values for maximum
+### Params
+
+* temperatureSet -float
+   * Temperature value to start alert 
+* temperatureClear - float
+   * Temperature value to stop alert 
+* humiditySet - flaot 
+   * Humidity value to start alert 
+* humidityClear - float
+   * Humidity value to stop alert 
+
+### Return 
+
+SHT31D_CC::SHT31D_ErrorCode - An error code, see above.
+
+## readAlertHighSet()
+
+Read the high alert start value.
+
+### Return
+
+SHT31D_CC::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
+
 ## readAlertHighClear();
 
-## writeAlertLow(float temperatureClear, float temperatureSet, float humidityClear, float humiditySet);
+Read the high alert clear value.
+
+### Return
+
+SHT31D_CC::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
+
+## writeAlertLow(temperatureClear, temperatureSet, humidityClear, humiditySet)
+
+Write the alert register values for minimum 
+
+### Params
+
+* temperatureClear - float
+   * Temperature value to stop alert 
+* temperatureSet -float
+   * Temperature value to start alert 
+* humidityClear - float
+   * Humidity value to stop alert 
+* humiditySet - flaot 
+   * Humidity value to start alert 
+
+### Return 
+
+SHT31D_CC::SHT31D_ErrorCode - An error code, see above.
+
 ## readAlertLowSet();
+
+Read the low alert start value.
+
+### Return
+
+SHT31D_CC::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
+
 ## readAlertLowClear();
+
+Read the high alert clear value.
+
+### Return
+
+SHT31D_CC::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
+
+
 
