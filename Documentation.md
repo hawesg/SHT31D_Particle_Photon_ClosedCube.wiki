@@ -140,7 +140,7 @@ Called internally from readTempAndHumidity() but also can be called separately
 
 SHT31D_31::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
 
-## readTempAndHumidityPolling(repeatability, timeout);
+## readTempAndHumidityPolling(repeatability, timeout)
 
 Called internally from readTempAndHumidity() but also can be called separately
 
@@ -155,7 +155,7 @@ Called internally from readTempAndHumidity() but also can be called separately
 
 SHT31D_31::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
 
-## periodicStart(repeatability, frequency);
+## periodicStart(repeatability, frequency)
 
 Start periodic data acquisition mode 
 
@@ -175,7 +175,7 @@ Start periodic data acquisition mode
 
 SHT31D_CC::SHT31D_ErrorCode - An error code, see above.
 
-## periodicFetchData();
+## periodicFetchData()
 
 Fetch peridic data aquisition mode results
 
@@ -183,15 +183,15 @@ Fetch peridic data aquisition mode results
 
 SHT31D_CC::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
 
-## periodicStop();
+## periodicStop()
 
-Stop periodic data aquisition mode
+Stop periodic data acquisition mode
 
 ### Return 
 
 SHT31D_CC::SHT31D_ErrorCode - An error code, see above.
 
-## writeAlertHigh(temperatureSet, temperatureClear, humiditySet, humidityClear);
+## writeAlertHigh(temperatureSet, temperatureClear, humiditySet, humidityClear)
 
 Write the alert register values for maximum
 ### Params
@@ -217,7 +217,7 @@ Read the high alert start value.
 
 SHT31D_CC::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
 
-## readAlertHighClear();
+## readAlertHighClear()
 
 Read the high alert clear value.
 
@@ -244,7 +244,7 @@ Write the alert register values for minimum
 
 SHT31D_CC::SHT31D_ErrorCode - An error code, see above.
 
-## readAlertLowSet();
+## readAlertLowSet()
 
 Read the low alert start value.
 
@@ -252,7 +252,7 @@ Read the low alert start value.
 
 SHT31D_CC::SHT31D - A container with temperature (in degrees C), humidity (%) and an error code.
 
-## readAlertLowClear();
+## readAlertLowClear()
 
 Read the high alert clear value.
 
